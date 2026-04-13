@@ -3,6 +3,7 @@ package sohelkitchen;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import javax.swing.JOptionPane;
@@ -162,32 +163,38 @@ public class Login extends javax.swing.JFrame {
         // TODO add your handling code here:
 
         String un = usern.getText();
-        String pass = paswd.getText();
+    String pass = paswd.getText();
+
 
         try{
             Class.forName("com.mysql.jdbc.Driver");
-            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3307/sohelkitchen","root","1234");
-            Statement st = con.createStatement();
-            ResultSet rs = st.executeQuery("select * from emp");
-            int c=0;
-            while(rs.next()){
-                if(rs.getString(1).equals(un) && rs.getString(2).equals(pass) ){
-                    c = 1;
-                    break;
-                }
-            }
-            if(c==0){
-                JOptionPane.showMessageDialog(this, "username or password incorrect!", "Error", JOptionPane.ERROR_MESSAGE);
-            }
-            else{
-                con.close();
-                new Dashboard().setVisible(true);
-                dispose();
-            }
+
+        Connection con = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/sohelkitchen",
+            "root",
+            "1234"
+        );
+        PreparedStatement ps = con.prepareStatement(
+            "SELECT * FROM emp WHERE username=? AND password=?"
+        );
+
+        ps.setString(1, un);
+        ps.setString(2, pass);
+
+        ResultSet rs = ps.executeQuery();
+            if(rs.next()){
+            JOptionPane.showMessageDialog(this, "Login Successful!");
+            new Dashboard().setVisible(true);
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Username or Password incorrect!", "Error", JOptionPane.ERROR_MESSAGE);
         }
-        catch(Exception e){
-            JOptionPane.showMessageDialog(this, e, "Error", JOptionPane.ERROR_MESSAGE);
-        }
+            con.close();
+
+    } catch(Exception e){
+        JOptionPane.showMessageDialog(this, e, "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
     }//GEN-LAST:event_loginbtnActionPerformed
 
     /**

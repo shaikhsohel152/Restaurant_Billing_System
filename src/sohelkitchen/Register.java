@@ -240,7 +240,7 @@ public class Register extends javax.swing.JFrame {
             try
                     {
                         Class.forName("com.mysql.jdbc.Driver");
-                        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3307/sohelkitchen","root","1234");
+                        Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/sohelkitchen","root","1234");
                         
                         PreparedStatement st = con.prepareStatement("insert into emp (username,password,phone,pin,address) values(?,?,?,?,?)");
                         st.setString(1, n);
